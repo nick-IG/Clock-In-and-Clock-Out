@@ -1,11 +1,11 @@
-// 🔥 Firebase config (PASTE YOUR OWN VALUES HERE)
+// Firebase Configuration (with .env Variables)
 const firebaseConfig = {
-  apiKey: "AIzaSyCCwj2Dcl51B6zmlhrnrSalZHb_T1G8m9g",
-  authDomain: "simple-in-out-3937e.firebaseapp.com",
-  projectId: "simple-in-out-3937e",
-  storageBucket: "simple-in-out-3937e.firebasestorage.app",
-  messagingSenderId: "980716562140",
-  appId: "1:980716562140:web:b47a6621cd58f51921f619",
+  apiKey: import.meta.env.VITE_apiKey,
+  authDomain: import.meta.env.VITE_authDomain,
+  projectId: import.meta.env.VITE_projectId,
+  storageBucket: import.meta.env.VITE_storageBucket,
+  messagingSenderId: import.meta.env.VITE_messagingSenderId,
+  appId: import.meta.env.VITE_appId,
 };
 
 // Initialize Firebase
@@ -35,7 +35,7 @@ function formatDateTime(date) {
   });
 }
 
-// 🔄 Check for active clock-in on page load
+// Function - Currently Clocked In Check
 async function loadActiveEntry() {
   const snapshot = await db
     .collection("clockEntries")
@@ -68,7 +68,7 @@ function getDateKey(date) {
   return date.toISOString().split("T")[0];
 }
 
-// 🔔 Clock In
+// Clock In
 clockInBtn.addEventListener("click", async () => {
   const now = new Date();
 
@@ -89,7 +89,7 @@ clockInBtn.addEventListener("click", async () => {
   clockOutBtn.disabled = false;
 });
 
-// 🔔 Clock Out
+// Clock Out
 clockOutBtn.addEventListener("click", async () => {
   if (!activeEntryId) return;
 
@@ -116,5 +116,5 @@ clockOutBtn.addEventListener("click", async () => {
   activeEntryId = null;
 });
 
-// 🚀 Run on page load
+// Check Currently Clocked In - When Page Loads
 loadActiveEntry();
