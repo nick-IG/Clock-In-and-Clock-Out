@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Time Clock</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <h1>Time Clock In / Out</h1>
+
+      <div class="status" id="status">Status: Unknown</div>
+      <div class="buttons">
+        <button id="clockInBtn">Clock In</button>
+        <button id="clockOutBtn" disabled>Clock Out</button>
+      </div>
+      <div id="recentEntry">
+        <h3>Recent Entry</h3>
+        <p id="recentIn"><b>In:</b> --</p>
+        <p id="recentOut"><b>Out:</b> --</p>
+        <p id="numHours"><b>Hours:</b> --</p>
+      </div>
+      <div class="footer">Simple Time Clock-In and Clock-Out</div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
